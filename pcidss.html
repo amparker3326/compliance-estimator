@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KT68L58Z"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCI-DSS v4.0.1 Compliance Cost Estimator | Compliance Estimator</title>
+  <meta name="description" content="Estimate PCI-DSS v4.0.1 compliance costs across SAQ-A, SAQ-D, and Level 1 QSA ROC audits, including ASV scans, pentesting, and engineering hours." />
+  <link rel="canonical" href="https://amparker3326.github.io/compliance-estimator/pcidss.html" />
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --border:#334155; --text:#f8fafc; --muted:#94a3b8; --accent:#10b981; --blue:#38bdf8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    nav { background:#020617; border-bottom:1px solid var(--border); padding:12px 16px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+    nav a { color:var(--muted); text-decoration:none; font-weight:600; font-size:0.88rem; padding:6px 12px; border-radius:8px; }
+    nav a.active, nav a:hover { color:#fff; background:var(--card); }
+    main { max-width:860px; margin:0 auto; padding:24px 16px 48px; }
+    h1 { font-size:1.7rem; margin:0 0 8px; }
+    p.sub { color:var(--muted); margin:0 0 22px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:18px; }
+    .field { margin-bottom:16px; }
+    label { display:block; font-weight:600; margin-bottom:6px; font-size:0.94rem; }
+    select, input[type="range"] { width:100%; }
+    select { padding:10px; border-radius:8px; border:1px solid var(--border); background:#0f172a; color:#fff; font-size:0.95rem; }
+    .chk-row { display:flex; align-items:center; gap:10px; margin:10px 0; cursor:pointer; font-weight:500; }
+    .chk-row input { transform:scale(1.2); accent-color:var(--accent); }
+    .total-box { background:#064e3b; border:1px solid var(--accent); border-radius:12px; padding:18px; text-align:center; margin-bottom:16px; }
+    .total-num { font-size:2rem; font-weight:800; color:#fff; margin:4px 0; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; }
+    .stat { background:#0f172a; border:1px solid var(--border); border-radius:10px; padding:12px; }
+    .stat span { display:block; color:var(--muted); font-size:0.82rem; }
+    .stat strong { font-size:1.1rem; color:var(--blue); }
+    .note { color:var(--muted); font-size:0.82rem; margin-top:14px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">SOC 2</a>
+    <a href="hipaa.html">HIPAA</a>
+    <a href="iso27001.html">ISO 27001</a>
+    <a href="pcidss.html" class="active">PCI-DSS</a>
+    <a href="compare.html">Compare &amp; Checklist</a>
+    <a href="soc2-type1-vs-type2.html">Type I vs. Type II</a>
+  </nav>
+
+  <main>
+    <h1>PCI-DSS v4.0.1 Compliance Cost Estimator</h1>
+    <p class="sub">Estimate your annual PCI-DSS assessment path, QSA/scan fees, and internal engineering budget. Everything runs privately in your browser.</p>
+
+    <div class="card">
+      <div class="field">
+        <label for="level">Annual Card Transaction Volume / Merchant Level</label>
+        <select id="level">
+          <option value="l4">Level 4 (Under 20,000 e-commerce or 1M total txns/yr)</option>
+          <option value="l23">Level 2 / 3 (20,000 – 6M transactions/yr)</option>
+          <option value="l1">Level 1 (6M+ transactions/yr or Service Provider ROC)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="scope">How Your App Handles Card Data</label>
+        <select id="scope">
+          <option value="saqa">Fully outsourced hosted checkout / iframe (Stripe, Braintree, etc.)</option>
+          <option value="saqaep">Custom payment form posting directly to processor (SAQ A-EP)</option>
+          <option value="saqd">Card data touches your servers or API (Full Scope / SAQ D)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="rate">Internal Engineering Rate: <span id="rateVal">$110</span>/hr</label>
+        <input type="range" id="rate" min="75" max="200" step="5" value="110" />
+      </div>
+
+      <label class="chk-row"><input type="checkbox" id="asv" checked /> Include quarterly ASV vulnerability scans</label>
+      <label class="chk-row"><input type="checkbox" id="pentest" /> Include annual external &amp; internal penetration test</label>
+      <label class="chk-row"><input type="checkbox" id="tool" checked /> Include compliance automation / monitoring tooling</label>
+    </div>
+
+    <div class="card">
+      <div class="total-box">
+        <div style="font-size:0.9rem;color:#a7f3d0;">Estimated Year-1 PCI-DSS Total</div>
+        <div class="total-num" id="totalOut">$0</div>
+        <div id="pathOut" style="font-size:0.9rem;color:#ecfdf5;"></div>
+      </div>
+
+      <div class="grid">
+        <div class="stat"><span>Assessment / QSA Fee</span><strong id="qsaOut">$0</strong></div>
+        <div class="stat"><span>Scans, Pentest &amp; Tooling</span><strong id="secOut">$0</strong></div>
+        <div class="stat"><span>Internal Eng. Effort</span><strong id="engOut">$0</strong></div>
+        <div class="stat"><span>Typical Timeline</span><strong id="timeOut">—</strong></div>
+      </div>
+      <p class="note">Disclaimer: Illustrative PCI-DSS v4.0.1 budgeting ranges—not an official QSA quote or legal advice.</p>
+    </div>
+  </main>
+
+  <script>
+    const fmt = n => '$' + Math.round(n).toLocaleString();
+    function calc() {
+      const level = document.getElementById('level').value;
+      const scope = document.getElementById('scope').value;
+      const rate = Number(document.getElementById('rate').value);
+      const asv = document.getElementById('asv').checked;
+      const pentest = document.getElementById('pentest').checked;
+      const tool = document.getElementById('tool').checked;
+      document.getElementById('rateVal').textContent = '$' + rate;
+
+      let qsa = 0, hrs = 25, timeline = '2–4 weeks', path = 'SAQ-A (Self-Assessment)';
+      if (level === 'l1') {
+        qsa = scope === 'saqd' ? 45000 : 28000;
+        hrs = scope === 'saqd' ? 280 : 140;
+        timeline = '4–9 months';
+        path = 'Level 1 QSA Report on Compliance (ROC)';
+      } else if (scope === 'saqd') {
+        qsa = level === 'l23' ? 14000 : 8000;
+        hrs = 160;
+        timeline = '3–6 months';
+        path = 'SAQ-D (Full Scope) + Optional QSA Review';
+      } else if (scope === 'saqaep') {
+        qsa = level === 'l23' ? 6000 : 2500;
+        hrs = 70;
+        timeline = '1–3 months';
+        path = 'SAQ A-EP (Direct Post / E-Commerce)';
+      } else {
+        qsa = level === 'l23' ? 2500 : 0;
+        hrs = 25;
+        timeline = '2–4 weeks';
+        path = 'SAQ-A (Outsourced Hosted Checkout)';
+      }
+
+      let sec = 0;
+      if (asv) sec += 1500;
+      if (pentest) sec += (scope === 'saqd' || level === 'l1') ? 12000 : 6000;
+      if (tool) sec += (scope === 'saqa' && level === 'l4') ? 2000 : 8500;
+
+      const eng = hrs * rate;
+      const total = qsa + sec + eng;
+
+      document.getElementById('totalOut').textContent = fmt(total);
+      document.getElementById('pathOut').textContent = 'Likely Path: ' + path;
+      document.getElementById('qsaOut').textContent = fmt(qsa);
+      document.getElementById('secOut').textContent = fmt(sec);
+      document.getElementById('engOut').textContent = fmt(eng) + ' (' + hrs + 'h)';
+      document.getElementById('timeOut').textContent = timeline;
+    }
+    document.querySelectorAll('select, input').forEach(el => el.addEventListener('input', calc));
+    calc();
+  </script>
+</body>
+</html>
