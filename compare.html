@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KT68L58Z"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOC 2 vs. ISO 27001 vs. HIPAA Cost & Readiness Checklist | Compliance Estimator</title>
+  <meta name="description" content="Compare SOC 2, ISO 27001, and HIPAA costs, timelines, and audit requirements for startups and SMBs, plus a free interactive readiness checklist." />
+  <link rel="canonical" href="https://amparker3326.github.io/compliance-estimator/compare.html" />
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --border:#334155; --text:#f8fafc; --muted:#94a3b8; --accent:#10b981; --blue:#38bdf8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    nav { background:#020617; border-bottom:1px solid var(--border); padding:12px 16px; display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+    nav a { color:var(--muted); text-decoration:none; font-weight:600; font-size:0.9rem; padding:6px 12px; border-radius:8px; }
+    nav a.active, nav a:hover { color:#fff; background:var(--card); }
+    main { max-width:960px; margin:0 auto; padding:24px 16px 48px; }
+    h1 { font-size:1.75rem; margin:0 0 8px; }
+    h2 { font-size:1.25rem; margin:28px 0 12px; }
+    p.sub { color:var(--muted); margin:0 0 24px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:20px; }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; min-width:600px; font-size:0.92rem; }
+    th, td { text-align:left; padding:12px 10px; border-bottom:1px solid var(--border); }
+    th { color:var(--blue); font-weight:700; }
+    .btn { display:inline-block; background:var(--accent); color:#022c22; font-weight:700; text-decoration:none; padding:6px 12px; border-radius:8px; font-size:0.85rem; white-space:nowrap; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+    .check-item { display:flex; align-items:flex-start; gap:10px; padding:10px 0; border-bottom:1px solid var(--border); cursor:pointer; }
+    .check-item:last-child { border-bottom:none; }
+    .check-item input { margin-top:4px; transform:scale(1.2); accent-color:var(--accent); }
+    .bar-bg { background:#0f172a; border-radius:999px; height:12px; overflow:hidden; margin:10px 0 6px; }
+    .bar-fill { background:var(--accent); height:100%; width:0%; transition:width 0.25s; }
+    .score-row { display:flex; justify-content:space-between; align-items:center; font-weight:700; }
+    .note { color:var(--muted); font-size:0.82rem; margin-top:16px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">SOC 2 Calculator</a>
+    <a href="hipaa.html">HIPAA Calculator</a>
+    <a href="iso27001.html">ISO 27001 Calculator</a>
+    <a href="compare.html" class="active">Compare &amp; Checklist</a>
+  </nav>
+
+  <main>
+    <h1>SOC 2 vs. ISO 27001 vs. HIPAA Comparison</h1>
+    <p class="sub">Compare typical small-team budgets, timelines, and audit requirements—then score your current readiness below.</p>
+
+    <div class="card table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Framework</th>
+            <th>Primary Market</th>
+            <th>Est. Year-1 Total*</th>
+            <th>Typical Timeline</th>
+            <th>Audit Cycle</th>
+            <th>Calculator</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>SOC 2 Type II</strong></td>
+            <td>US B2B SaaS &amp; Enterprise</td>
+            <td>$20k–$65k (automated)<br>$45k–$110k (manual)</td>
+            <td>3–9 months</td>
+            <td>Annual CPA attestation</td>
+            <td><a class="btn" href="index.html">Estimate SOC 2</a></td>
+          </tr>
+          <tr>
+            <td><strong>ISO 27001</strong></td>
+            <td>Global / EU Enterprise</td>
+            <td>$25k–$75k (automated)<br>$55k–$120k (manual)</td>
+            <td>4–12 months</td>
+            <td>3-yr cert + annual check</td>
+            <td><a class="btn" href="iso27001.html">Estimate ISO 27001</a></td>
+          </tr>
+          <tr>
+            <td><strong>HIPAA</strong></td>
+            <td>US Healthcare &amp; HealthTech</td>
+            <td>$15k–$50k (automated)<br>$35k–$85k (manual)</td>
+            <td>2–6 months</td>
+            <td>Ongoing + annual risk review</td>
+            <td><a class="btn" href="hipaa.html">Estimate HIPAA</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note">*Illustrative planning ranges for 10–50 person teams including tooling, external audit/assessment fees, and internal engineering time.</p>
+    </div>
+
+    <h2>Which Framework Should You Do First?</h2>
+    <div class="grid">
+      <div class="card">
+        <strong>Start with SOC 2</strong>
+        <p class="sub" style="margin:8px 0 0;">If US enterprise prospects are asking for a security report before signing annual contracts.</p>
+      </div>
+      <div class="card">
+        <strong>Start with HIPAA</strong>
+        <p class="sub" style="margin:8px 0 0;">If you store, transmit, or touch US patient health data (PHI) and must sign Business Associate Agreements (BAAs).</p>
+      </div>
+      <div class="card">
+        <strong>Start with ISO 27001</strong>
+        <p class="sub" style="margin:8px 0 0;">If you sell into Europe, the UK, or global enterprises that prefer an international certification over SOC 2.</p>
+      </div>
+    </div>
+
+    <h2>Interactive 8-Point Audit Readiness Checklist</h2>
+    <div class="card">
+      <div class="score-row">
+        <span>Your Readiness Score</span>
+        <span id="scoreText">0% (0 / 8 complete)</span>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" id="barFill"></div></div>
+      <p id="statusMsg" class="note" style="margin:4px 0 14px;">Check off the controls you already have in place.</p>
+
+      <label class="check-item"><input type="checkbox" class="chk" /> <span>MFA (Multi-Factor Authentication) enforced on cloud, GitHub, email, and identity provider.</span></label>
+      <label class="check-item"><input type="checkbox" class="chk" /> <span>Company-wide password manager and role-based least-privilege access controls.</span></label>
+      <label class="check-item"><input type="checkbox" class="chk" /> <span>Endpoint security / MDM (disk encryption + auto-lock) on all employee laptops.</span></label>
+      <label class="check-item"><input type="checkbox" class="chk" /> <span>Secure network access / business VPN or Zero Trust access for production environments.</span></label>
+      <label class="check-item"><input type="checkbox" class="chk" /> <span>Written security policies (Access Control, Incident Response, Data Retention, Acceptable Use).</span></label>
+      <label class="check-item"><input type="checkbox" class="chk" /> <span>Employee onboarding/offboarding checklist plus annual security awareness training.</span></label>
+      <label class="check-item"><input type="checkbox" class="chk" /> <span>Automated vulnerability scanning, dependency checks, and peer-reviewed pull requests.</span></label>
+      <label class="check-item"><input type="checkbox" class="chk" /> <span>Vendor inventory tracking sub-processors (and signed BAAs if handling HIPAA data).</span></label>
+    </div>
+
+    <p class="note">Disclaimer: Compliance Estimator provides educational budgeting ranges and checklists—not legal advice or formal CPA audit quotes.</p>
+  </main>
+
+  <script>
+    const boxes = document.querySelectorAll('.chk');
+    const scoreText = document.getElementById('scoreText');
+    const barFill = document.getElementById('barFill');
+    const statusMsg = document.getElementById('statusMsg');
+    function updateScore() {
+      const done = Array.from(boxes).filter(b => b.checked).length;
+      const pct = Math.round((done / boxes.length) * 100);
+      scoreText.textContent = pct + '% (' + done + ' / ' + boxes.length + ' complete)';
+      barFill.style.width = pct + '%';
+      statusMsg.textContent = pct < 50
+        ? 'Early stage: Focus on MFA, endpoint encryption, and written policies before booking an auditor.'
+        : pct < 100
+        ? 'Solid progress: Close the remaining gaps and use a calculator above to budget your audit window.'
+        : 'Audit-ready foundation: You are well positioned to compare automation tools and book an auditor.';
+    }
+    boxes.forEach(b => b.addEventListener('change', updateScore));
+  </script>
+</body>
+</html>
