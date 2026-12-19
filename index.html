@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="6OR2IMUvJN2sehPBi2wp0TvWOyuE4EprRmaCuGL1o6g" />
+  <meta name="description" content="Free interactive SOC 2 Type I and Type II compliance cost estimator for B2B SaaS startups. Compare manual vs. automated audit costs, internal engineering hours, and timelines." />
+  <meta property="og:title" content="SOC 2 Compliance Cost & Vendor Estimator" />
+  <meta property="og:description" content="Estimate SOC 2 Type I/II audit costs, internal engineering hours, and timelines with a weekly updated compliance readiness brief." />
+  <meta property="og:type" content="website" />
   <title>SOC 2 Compliance Cost &amp; Vendor Estimator</title>
   <style>
     :root {
@@ -13,8 +18,8 @@
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
     .wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
-    h1 { margin: 0 0 6px; font-size: clamp(22px, 4vw, 30px); }
-    .sub { margin: 0 0 20px; color: var(--muted); font-size: 14.5px; }
+    h1 { margin: 0 0 6px; font-size: clamp(22px, 4vw, 30px); letter-spacing: -0.02em; }
+    .sub { margin: 0 0 20px; color: var(--muted); font-size: 14.5px; max-width: 680px; }
     .grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 16px; }
     @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
@@ -29,7 +34,7 @@
     .kpi { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
     .kpi.hi { background: var(--green-soft); border-color: #a7f3d0; }
     .kpi .l { font-size: 12px; color: var(--muted); }
-    .kpi .n { font-size: 19px; font-weight: 700; }
+    .kpi .n { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
     .kpi.hi .n { color: var(--green); }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 7px 6px; border-bottom: 1px solid var(--border); text-align: left; }
@@ -39,6 +44,7 @@
     .partner { border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
     .tag { display: inline-block; font-size: 11px; font-weight: 600; color: var(--accent); background: var(--soft); padding: 2px 8px; border-radius: 99px; margin-bottom: 6px; }
     .btn { display: block; text-align: center; text-decoration: none; background: var(--accent); color: #fff; font-weight: 600; font-size: 13px; padding: 9px; border-radius: 8px; margin-top: 10px; }
+    .status-pill { display: block; text-align: center; background: #f1f5f9; color: var(--muted); font-weight: 600; font-size: 12.5px; padding: 8px; border-radius: 8px; margin-top: 10px; }
     .meta { font-size: 12px; color: var(--muted); margin-top: 8px; }
     footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; margin-top: 12px; }
   </style>
@@ -46,7 +52,7 @@
 <body>
   <div class="wrap">
     <h1>SOC 2 Compliance Cost &amp; Vendor Estimator</h1>
-    <p class="sub">Deterministic planning calculator for B2B SaaS teams. All estimates run in your browser.</p>
+    <p class="sub">Interactive planning calculator for B2B SaaS teams comparing manual SOC 2 audit prep against automated compliance platforms. All estimates run privately in your browser.</p>
 
     <div class="grid">
       <section class="card">
@@ -55,8 +61,8 @@
         <input id="emp" type="range" min="5" max="250" step="5" value="35" />
         <label>Target Report</label>
         <select id="type">
-          <option value="type1">SOC 2 Type I</option>
-          <option value="type2" selected>SOC 2 Type II</option>
+          <option value="type1">SOC 2 Type I (point-in-time)</option>
+          <option value="type2" selected>SOC 2 Type II (observation window)</option>
         </select>
         <label>Trust Services Criteria</label>
         <select id="crit">
@@ -85,27 +91,46 @@
 
     <section class="card">
       <h2>Weekly Compliance Readiness Brief</h2>
-      <p id="briefSummary" style="margin:0 0 8px;font-size:14px;">Loading latest automated brief...</p>
+      <p id="briefSummary" style="margin:0 0 8px;font-size:14px;">Loading latest readiness brief...</p>
       <ul id="briefTips" style="margin:0;padding-left:18px;font-size:13.5px;color:var(--muted);"></ul>
       <div class="meta" id="briefUpdated"></div>
     </section>
 
     <section class="card">
-      <h2>Recommended Compliance Partner Slots</h2>
+      <h2>Recommended Solution Categories</h2>
       <div class="partners" id="partners"></div>
     </section>
 
     <footer>
-      <strong>FTC Affiliate Disclosure:</strong> Replace this notice with your active disclosure before publishing live affiliate links. Estimates are illustrative planning ranges, not vendor quotes.
+      <strong>Disclosure &amp; Methodology:</strong> Cost figures are illustrative planning estimates derived from typical SaaS audit ranges and are not formal vendor quotes. Compliance Estimator is an independent resource; some recommended software links on this site may be affiliate links that earn a commission at no extra cost to you.
     </footer>
   </div>
 
   <script>
     const PARTNER_CONFIG = [
-      { id: "startup", name: "Compliance Automation (Startup)", fit: "5–50 employees", desc: "Automates evidence collection, policy templates, and auditor handoff.", url: "#configure-partner-startup" },
-      { id: "growth", name: "Multi-Framework GRC (Growth)", fit: "50–250 employees", desc: "Supports SOC 2 Type II plus ISO 27001, HIPAA, and continuous monitoring.", url: "#configure-partner-growth" },
-      { id: "audit", name: "Auditor & Pentest Marketplace", fit: "Audit Add-on", desc: "Matches teams with accredited SOC 2 auditors and scoped pentest vendors.", url: "#configure-partner-audit" }
+      {
+        id: "startup",
+        name: "Compliance Automation (Startup)",
+        fit: "5–50 employees",
+        desc: "Prioritize automated evidence collection, pre-built SOC 2 policy templates, and direct auditor handoff.",
+        url: ""
+      },
+      {
+        id: "growth",
+        name: "Multi-Framework GRC (Growth)",
+        fit: "50–250 employees",
+        desc: "Look for SOC 2 Type II alongside ISO 27001, HIPAA, GDPR, and continuous cloud monitoring.",
+        url: ""
+      },
+      {
+        id: "audit",
+        name: "Auditor & Pentest Providers",
+        fit: "Audit Add-on",
+        desc: "Bundle an accredited CPA audit firm with annual penetration testing aligned to your observation window.",
+        url: ""
+      }
     ];
+
     const usd = n => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(Math.round(n));
 
     function calc() {
@@ -152,9 +177,12 @@
         : "Typical timeline: ~4–6 months manual vs. ~4–8 weeks automated.";
 
       const rec = emp <= 50 ? "startup" : "growth";
-      document.getElementById("partners").innerHTML = PARTNER_CONFIG.map(p =>
-        `<div class="partner" style="${p.id === rec ? "border-color:#2563eb;background:#f8fbff" : ""}"><div><span class="tag">${p.id === rec ? "Best Fit · " : ""}${p.fit}</span><strong><div>${p.name}</div></strong><p style="font-size:13px;color:var(--muted);margin:6px 0">${p.desc}</p></div><a class="btn" href="${p.url}" rel="sponsored nofollow noopener">Learn More</a></div>`
-      ).join("");
+      document.getElementById("partners").innerHTML = PARTNER_CONFIG.map(p => {
+        const action = p.url
+          ? `<a class="btn" href="${p.url}" rel="sponsored nofollow noopener">Learn More</a>`
+          : `<span class="status-pill">Partner Links Coming Soon</span>`;
+        return `<div class="partner" style="${p.id === rec ? "border-color:#2563eb;background:#f8fbff" : ""}"><div><span class="tag">${p.id === rec ? "Best Fit · " : ""}${p.fit}</span><div style="font-weight:700">${p.name}</div><p style="font-size:13px;color:var(--muted);margin:6px 0">${p.desc}</p></div>${action}</div>`;
+      }).join("");
     }
 
     async function loadBrief() {
@@ -172,7 +200,7 @@
         });
         document.getElementById("briefUpdated").textContent = `Auto-updated: ${data.last_updated_utc || ""}`;
       } catch {
-        document.getElementById("briefSummary").textContent = "Automated weekly brief will appear after the next workflow commit.";
+        document.getElementById("briefSummary").textContent = "Readiness brief updates automatically every week.";
       }
     }
 
