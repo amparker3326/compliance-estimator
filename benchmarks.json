@@ -1,0 +1,10 @@
+{
+  "last_updated_utc": "2026-12-19 13:54 UTC",
+  "model": "gemini-3.5-flash-lite",
+  "summary": "B2B SaaS startups are increasingly pursuing SOC 2 compliance earlier in their lifecycle to meet stringent enterprise sales requirements. Automation platforms and continuous monitoring tools are now standard for accelerating readiness and reducing audit fatigue.",
+  "tips": [
+    "Implement automated compliance tools early to continuously collect evidence.",
+    "Draft core security policies and ensure management actively reviews them.",
+    "Conduct a mock audit or gap analysis before scheduling the formal Type I."
+  ]
+}
