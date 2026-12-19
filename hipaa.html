@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Free interactive HIPAA compliance cost estimator for healthtech startups, clinics, and SaaS Business Associates. Compare manual vs. automated readiness costs." />
+  <title>HIPAA Compliance Cost &amp; Readiness Estimator</title>
+  <style>
+    :root { --bg:#f8fafc; --surface:#fff; --border:#e2e8f0; --text:#0f172a; --muted:#475569; --accent:#2563eb; --green:#047857; --green-soft:#ecfdf5; --soft:#eff6ff; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    .wrap { max-width:980px; margin:0 auto; padding:20px 16px 48px; }
+    nav { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+    nav a { text-decoration:none; font-size:13px; font-weight:600; color:var(--muted); background:#fff; border:1px solid var(--border); padding:6px 12px; border-radius:99px; }
+    nav a.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    h1 { margin:0 0 6px; font-size:clamp(22px,4vw,30px); letter-spacing:-0.02em; }
+    .sub { margin:0 0 20px; color:var(--muted); font-size:14.5px; max-width:680px; }
+    .grid { display:grid; grid-template-columns:1fr 1.15fr; gap:16px; }
+    @media (max-width:760px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:16px; }
+    .card h2 { margin:0 0 12px; font-size:16px; }
+    label { display:flex; justify-content:space-between; font-size:13px; font-weight:600; margin:10px 0 4px; }
+    select, input[type="range"] { width:100%; }
+    select { padding:8px; border:1px solid var(--border); border-radius:8px; background:#fff; }
+    .check { display:flex; gap:8px; align-items:center; font-weight:400; margin-top:8px; }
+    .check input { width:auto; }
+    .kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:14px; }
+    @media (max-width:520px) { .kpis { grid-template-columns:1fr; } }
+    .kpi { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:10px; }
+    .kpi.hi { background:var(--green-soft); border-color:#a7f3d0; }
+    .kpi .l { font-size:12px; color:var(--muted); }
+    .kpi .n { font-size:19px; font-weight:700; font-variant-numeric:tabular-nums; }
+    .kpi.hi .n { color:var(--green); }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { padding:7px 6px; border-bottom:1px solid var(--border); text-align:left; }
+    td.r, th.r { text-align:right; font-variant-numeric:tabular-nums; }
+    .meta { font-size:12px; color:var(--muted); margin-top:8px; }
+    footer { font-size:12px; color:var(--muted); border-top:1px solid var(--border); padding-top:12px; margin-top:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a href="./index.html">SOC 2 Estimator</a>
+      <a href="./hipaa.html" class="active">HIPAA Estimator</a>
+      <a href="./iso27001.html">ISO 27001 Estimator</a>
+    </nav>
+    <h1>HIPAA Compliance Cost &amp; Readiness Estimator</h1>
+    <p class="sub">Interactive Year-1 cost estimator for healthtech startups, clinics, and SaaS Business Associates handling PHI. All calculations run privately in your browser.</p>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Organization Profile</h2>
+        <label>Employees <span id="empVal">25</span></label>
+        <input id="emp" type="range" min="5" max="250" step="5" value="25" />
+        <label>Entity Type</label>
+        <select id="role">
+          <option value="ba" selected>Business Associate (Healthtech / SaaS)</option>
+          <option value="ce">Covered Entity (Clinic / Provider)</option>
+        </select>
+        <label>Internal Hourly Rate <span id="rateVal">$95/hr</span></label>
+        <input id="rate" type="range" min="40" max="220" step="5" value="95" />
+        <label class="check"><input id="sra" type="checkbox" checked /> Include formal Security Risk Analysis (SRA)</label>
+        <label class="check"><input id="pen" type="checkbox" /> Include penetration test</label>
+        <label class="check"><input id="soc" type="checkbox" /> Already have SOC 2 controls in place</label>
+      </section>
+
+      <section class="card">
+        <h2>Estimated Year-1 Breakdown</h2>
+        <div class="kpis">
+          <div class="kpi"><div class="l">Automated Total</div><div class="n" id="kAuto">$0</div></div>
+          <div class="kpi"><div class="l">Manual Total</div><div class="n" id="kMan">$0</div></div>
+          <div class="kpi hi"><div class="l">Est. Savings</div><div class="n" id="kSav">$0</div></div>
+        </div>
+        <table><thead><tr><th>Line Item</th><th class="r">Manual</th><th class="r">Platform</th></tr></thead><tbody id="rows"></tbody></table>
+        <div class="meta" id="timeline"></div>
+      </section>
+    </div>
+
+    <footer>
+      <strong>Disclosure &amp; Methodology:</strong> Cost figures are illustrative planning estimates and not legal advice or formal vendor quotes. Compliance Estimator is an independent resource; some recommended software links on this site may be affiliate links that earn a commission at no extra cost to you.
+    </footer>
+  </div>
+  <script>
+    const usd = n => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(Math.round(n));
+    function calc() {
+      const emp = +document.getElementById("emp").value;
+      const role = document.getElementById("role").value;
+      const rate = +document.getElementById("rate").value;
+      const sra = document.getElementById("sra").checked;
+      const pen = document.getElementById("pen").checked;
+      const soc = document.getElementById("soc").checked;
+      document.getElementById("empVal").textContent = emp;
+      document.getElementById("rateVal").textContent = `$${rate}/hr`;
+
+      const sf = Math.max(1, emp / 25);
+      const roleMult = role === "ce" ? 1.25 : 1.0;
+      const socDisc = soc ? 0.65 : 1.0;
+
+      const sraM = sra ? (6500 * roleMult + (emp > 50 ? 3500 : 0)) : 0;
+      const sraA = sra ? (3500 * roleMult + (emp > 50 ? 2000 : 0)) : 0;
+      const plat = emp <= 25 ? 6000 : emp <= 100 ? 12000 : 20000;
+      const train = emp * 45;
+      const hM = Math.round(110 * roleMult * socDisc * (0.85 + 0.15 * sf));
+      const hA = Math.round(32 * roleMult * socDisc * (0.85 + 0.15 * sf));
+      const lM = hM * rate, lA = hA * rate;
+      const pCost = pen ? (emp <= 50 ? 6000 : 11000) : 0;
+
+      const totM = sraM + train + lM + pCost;
+      const totA = sraA + plat + lA + pCost;
+
+      document.getElementById("kAuto").textContent = usd(totA);
+      document.getElementById("kMan").textContent = usd(totM);
+      document.getElementById("kSav").textContent = usd(totM - totA);
+
+      const items = [
+        ...(sra ? [["Security Risk Analysis (SRA)", sraM, sraA]] : []),
+        ["Compliance Platform & BAA Templates", 0, plat],
+        ["Workforce Security Training", train, 0],
+        [`Internal Time (${hM}h vs ${hA}h)`, lM, lA],
+        ...(pen ? [["Penetration Test", pCost, pCost]] : []),
+        ["Total Year-1", totM, totA]
+      ];
+      document.getElementById("rows").innerHTML = items.map(([k, m, a], i) =>
+        `<tr style="${i === items.length - 1 ? "font-weight:700" : ""}"><td>${k}</td><td class="r">${usd(m)}</td><td class="r">${usd(a)}</td></tr>`
+      ).join("");
+      document.getElementById("timeline").textContent = soc
+        ? "Typical readiness timeline with existing SOC 2 controls: ~3–6 weeks automated vs. ~2–3 months manual."
+        : "Typical readiness timeline: ~4–8 weeks automated vs. ~3–6 months manual.";
+    }
+    ["emp","role","rate","sra","pen","soc"].forEach(id => {
+      document.getElementById(id).addEventListener("input", calc);
+      document.getElementById(id).addEventListener("change", calc);
+    });
+    calc();
+  </script>
+</body>
+</html>
